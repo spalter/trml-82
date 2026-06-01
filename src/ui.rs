@@ -212,8 +212,8 @@ fn render_typing(app: &App, frame: &mut Frame, area: Rect) {
             } else {
                 // Incorrect -> Red
                 // If it's a space mismatch, red background looks better
-                if target_c == ' ' {
-                    spans.push(Span::styled(" ", Style::default().bg(Color::Red)));
+                if target_c == ' ' || target_c == '　' {
+                    spans.push(Span::styled(target_c.to_string(), Style::default().bg(Color::Red)));
                 } else {
                     spans.push(Span::styled(
                         target_c.to_string(),

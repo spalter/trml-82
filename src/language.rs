@@ -7,6 +7,7 @@ pub enum Language {
     English,
     German,
     Spanish,
+    Japanese,
 }
 
 impl std::fmt::Display for Language {
@@ -22,6 +23,7 @@ impl Language {
             Language::English => "English",
             Language::German => "Deutsch",
             Language::Spanish => "Español",
+            Language::Japanese => "日本語",
         }
     }
 
@@ -31,6 +33,7 @@ impl Language {
             Language::English => "Terminal Typing Test",
             Language::German => "Terminal Tipptest",
             Language::Spanish => "Prueba de Escritura",
+            Language::Japanese => "ターミナルタイピングテスト",
         }
     }
 
@@ -39,6 +42,7 @@ impl Language {
             Language::English => "Use ",
             Language::German => "Nutze ",
             Language::Spanish => "Usa ",
+            Language::Japanese => "",
         }
     }
 
@@ -47,6 +51,7 @@ impl Language {
             Language::English => "UP/DOWN",
             Language::German => "AUF/AB",
             Language::Spanish => "ARRIBA/ABAJO",
+            Language::Japanese => "上下",
         }
     }
 
@@ -55,6 +60,7 @@ impl Language {
             Language::English => " to select, ",
             Language::German => " zur Wahl, ",
             Language::Spanish => " para elegir, ",
+            Language::Japanese => "で選択、",
         }
     }
 
@@ -63,6 +69,7 @@ impl Language {
             Language::English => "LEFT/RIGHT",
             Language::German => "LINKS/RECHTS",
             Language::Spanish => "IZQ/DER",
+            Language::Japanese => "左右",
         }
     }
 
@@ -71,6 +78,7 @@ impl Language {
             Language::English => " to change.",
             Language::German => " zum Ändern.",
             Language::Spanish => " para cambiar.",
+            Language::Japanese => "で変更。",
         }
     }
 
@@ -79,6 +87,7 @@ impl Language {
             Language::English => format!(" < Session Length: {:>3} seconds > ", secs),
             Language::German => format!(" < Dauer: {:>3} Sekunden > ", secs),
             Language::Spanish => format!(" < Duración: {:>3} segundos > ", secs),
+            Language::Japanese => format!(" < セッション時間: {:>3} 秒 > ", secs),
         }
     }
 
@@ -87,6 +96,7 @@ impl Language {
             Language::English => format!(" Custom File: {} ", file),
             Language::German => format!(" Eigene Datei: {} ", file),
             Language::Spanish => format!(" Archivo Propio: {} ", file),
+            Language::Japanese => format!(" カスタムファイル: {} ", file),
         }
     }
 
@@ -95,6 +105,7 @@ impl Language {
             Language::English => format!(" < Language: {:>10} > ", self.name()),
             Language::German => format!(" < Sprache: {:>10} > ", self.name()),
             Language::Spanish => format!(" < Idioma: {:>10} > ", self.name()),
+            Language::Japanese => format!(" < 言語: {:>10} > ", self.name()),
         }
     }
 
@@ -103,6 +114,7 @@ impl Language {
             Language::English => " [ START TYPING TEST ] ",
             Language::German => " [ TIPGTEST STARTEN ] ",
             Language::Spanish => " [ INICIAR PRUEBA ] ",
+            Language::Japanese => " [ タイピングテスト開始 ] ",
         }
     }
 
@@ -111,6 +123,7 @@ impl Language {
             Language::English => "Press ESC to quit",
             Language::German => "ESC drücken zum Beenden",
             Language::Spanish => "Presiona ESC para salir",
+            Language::Japanese => "ESCキーで終了",
         }
     }
 
@@ -119,6 +132,7 @@ impl Language {
             Language::English => format!("Time Remaining: {}s", secs),
             Language::German => format!("Verbleibende Zeit: {}s", secs),
             Language::Spanish => format!("Tiempo restante: {}s", secs),
+            Language::Japanese => format!("残り時間: {}秒", secs),
         }
     }
 
@@ -127,6 +141,7 @@ impl Language {
             Language::English => "Keep typing... ESC to quit.",
             Language::German => "Tippe weiter... ESC zum Beenden.",
             Language::Spanish => "Sigue escribiendo... ESC para salir.",
+            Language::Japanese => "入力を続けてください... ESCで終了。",
         }
     }
 
@@ -135,6 +150,7 @@ impl Language {
             Language::English => "Test Complete!",
             Language::German => "Test Beendet!",
             Language::Spanish => "¡Prueba Completada!",
+            Language::Japanese => "テスト完了！",
         }
     }
 
@@ -143,6 +159,7 @@ impl Language {
             Language::English => " Results ",
             Language::German => " Ergebnisse ",
             Language::Spanish => " Resultados ",
+            Language::Japanese => " 結果 ",
         }
     }
 
@@ -151,6 +168,7 @@ impl Language {
             Language::English => format!("WPM:      {:.1}", wpm),
             Language::German => format!("WPM:      {:.1}", wpm),
             Language::Spanish => format!("PPM:      {:.1}", wpm),
+            Language::Japanese => format!("WPM:      {:.1}", wpm),
         }
     }
 
@@ -159,6 +177,7 @@ impl Language {
             Language::English => format!("Accuracy: {:.1}%", accuracy),
             Language::German => format!("Genauigkeit: {:.1}%", accuracy),
             Language::Spanish => format!("Precisión: {:.1}%", accuracy),
+            Language::Japanese => format!("正確さ: {:.1}%", accuracy),
         }
     }
 
@@ -167,6 +186,7 @@ impl Language {
             Language::English => format!("Errors:   {}", errors),
             Language::German => format!("Fehler:   {}", errors),
             Language::Spanish => format!("Errores:  {}", errors),
+            Language::Japanese => format!("ミス:   {}", errors),
         }
     }
 
@@ -175,6 +195,7 @@ impl Language {
             Language::English => "Press R or ENTER to retry.",
             Language::German => "R oder ENTER zum Wiederholen.",
             Language::Spanish => "R o ENTER para reintentar.",
+            Language::Japanese => "RかENTERでリトライ。",
         }
     }
 
@@ -183,6 +204,7 @@ impl Language {
             Language::English => "Press M to return to Menu.",
             Language::German => "M drücken fürs Menü.",
             Language::Spanish => "M para volver al Menú.",
+            Language::Japanese => "Mを押してメニューに戻る。",
         }
     }
 
@@ -199,7 +221,15 @@ impl Language {
             Language::English => include_str!("../assets/english.txt"),
             Language::German => include_str!("../assets/german.txt"),
             Language::Spanish => include_str!("../assets/spanish.txt"),
+            Language::Japanese => include_str!("../assets/japanese.txt"),
         };
         content.split_whitespace().map(|s| s.to_string()).collect()
+    }
+
+    pub fn word_separator(&self) -> &'static str {
+        match self {
+            Language::Japanese => "　",
+            _ => " ",
+        }
     }
 }

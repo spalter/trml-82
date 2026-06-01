@@ -86,7 +86,7 @@ impl App {
             .take(100)
             .cloned()
             .collect::<Vec<_>>()
-            .join(" ");
+            .join(self.selected_language.word_separator());
         self.typed_text.clear();
         self.cursor_pos = 0;
         self.errors = 0;
@@ -241,10 +241,23 @@ impl App {
                     KeyCode::Char(c) => {
                         if self.typed_text.len() < self.target_text.len() {
                             self.typed_text.push(c);
+
+                            // Auto-skip space for Japanese
+                            if self.selected_language == Language::Japanese {
+                                if let Some(next_c) = self.target_text.chars().nth(self.typed_text.chars().count()) {
+                                    if next_c == ' ' || next_c == '　' {
+                                        self.typed_text.push(next_c);
+                                    }
+                                }
+                            }
                         }
                     }
                     KeyCode::Backspace => {
-                        self.typed_text.pop();
+                        if let Some(popped) = self.typed_text.pop() {
+                            if self.selected_language == Language::Japanese && (popped == ' ' || popped == '　') {
+                                self.typed_text.pop();
+                            }
+                        }
                     }
                     KeyCode::Esc => {
                         return true;
